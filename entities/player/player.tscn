@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bglayijmuoi5i"]
+
+[ext_resource type="Script" uid="uid://bodh5pw6cynav" path="res://entities/player/player_movement.gd" id="1_symyc"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1957332782]
+script = ExtResource("1_symyc")
