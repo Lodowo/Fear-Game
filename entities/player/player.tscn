@@ -1,6 +1,36 @@
 [gd_scene format=3 uid="uid://bglayijmuoi5i"]
 
-[ext_resource type="Script" uid="uid://bodh5pw6cynav" path="res://entities/player/player_movement.gd" id="1_symyc"]
+[ext_resource type="Script" uid="uid://cpdg80jwmptij" path="res://entities/player/player_movement.gd" id="1_symyc"]
+[ext_resource type="Texture2D" uid="uid://cdwxda8eb11mo" path="res://assets/placeholder/art/player/player_placeholder.png" id="2_abrql"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_symyc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_abrql")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abrql"]
+size = Vector2(279, 488)
 
 [node name="Player" type="CharacterBody2D" unique_id=1957332782]
 script = ExtResource("1_symyc")
+gravity = 2000.0
+fall_gravity = 4250.0
+input_buffer_patience = 0.2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1765428650]
+sprite_frames = SubResource("SpriteFrames_symyc")
+autoplay = "default"
+offset = Vector2(0, -256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1153906994]
+position = Vector2(0.5, -244)
+shape = SubResource("RectangleShape2D_abrql")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=386607918]
+position_smoothing_enabled = true
