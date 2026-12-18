@@ -23,6 +23,7 @@ func _ready() -> void:
 	input_buffer = Timer.new()
 	input_buffer.wait_time = input_buffer_patience
 	input_buffer.one_shot = true
+	input_buffer.timeout.connect(input_timeout)
 	add_child(input_buffer)
 		#setup coyote timer
 	coyote_timer = Timer.new()
@@ -37,7 +38,9 @@ func coyote_timeout()-> void:
 func _physics_process(delta: float) -> void:
 	#input detection
 	horizontal_input= Input.get_axis("move_left","move_right")
-	jump_attempted = Input.is_action_just_pressed("jump")
+	if Input.is_action_just_pressed("jump"):
+		jump_attempted = true
+		input_buffer.start()
 	target_speed = horizontal_input *speed
 	
 	floor_damping = 1.0 if is_on_floor() else 0.6
@@ -50,3 +53,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 func get_custom_gravity()-> float:
 	return gravity if velocity.y < 0 else fall_gravity
+
+func input_timeout()-> void:
+	jump_attempted = false

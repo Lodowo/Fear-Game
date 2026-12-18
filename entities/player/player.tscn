@@ -28,7 +28,7 @@ script = ExtResource("1_symyc")
 gravity = 2000.0
 fall_gravity = 4250.0
 input_buffer_patience = 0.2
-coyote_timer_patience = 1.096
+coyote_timer_patience = 0.1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1765428650]
 sprite_frames = SubResource("SpriteFrames_symyc")

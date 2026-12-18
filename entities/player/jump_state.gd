@@ -11,6 +11,7 @@ func enter()-> void:
 		player.coyote_timer.stop()
 		if player.input_buffer:
 			player.input_buffer.stop()
+			player.jump_attempted = false
 		
 func physics_update(delta: float)-> void:
 	if player.horizontal_input != 0:
