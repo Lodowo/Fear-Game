@@ -29,16 +29,14 @@ func physics_update(delta: float)-> void:
 	if Input.is_action_just_released("jump") and player.velocity.y < 0:
 		player.velocity.y = player.jump_velocity / 4
 	
-	if not player.is_on_floor():
-		has_left_ground = true
+	#if not player.is_on_floor():
+		#has_left_ground = true
 	player.velocity.y += player.get_custom_gravity() * delta
-	if player.is_on_floor():
-		player.coyote_jump_available = true
-		player.coyote_timer.stop()
-	else:
-		if player.coyote_jump_available:
-			if player.coyote_timer.is_stopped():
-				player.coyote_timer.start()
+
+#	else:
+	#	if player.coyote_jump_available:
+	#		if player.coyote_timer.is_stopped():
+	#			player.coyote_timer.start()
 		
 		
 	
@@ -48,3 +46,5 @@ func physics_update(delta: float)-> void:
 			state_machine.change_state("walkstate")
 		else:
 			state_machine.change_state("idlestate")
+func exit()-> void:
+	player.velocity.y = 0

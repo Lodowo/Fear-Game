@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dg3yiq2vr4h4v" path="res://entities/player/walk_state.gd" id="5_8fjmc"]
 [ext_resource type="Script" uid="uid://bm7fgyr40nnxt" path="res://entities/player/StateMachine/state.gd" id="5_qiwj3"]
 [ext_resource type="Script" uid="uid://bwmfvej7jb5vb" path="res://entities/player/jump_state.gd" id="6_8fjmc"]
+[ext_resource type="Script" uid="uid://blshvo6hjdkxv" path="res://entities/player/fall_state.gd" id="7_qiwj3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_symyc"]
 animations = [{
@@ -27,6 +28,7 @@ script = ExtResource("1_symyc")
 gravity = 2000.0
 fall_gravity = 4250.0
 input_buffer_patience = 0.2
+coyote_timer_patience = 1.096
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1765428650]
 sprite_frames = SubResource("SpriteFrames_symyc")
@@ -57,6 +59,10 @@ metadata/_custom_type_script = "uid://bm7fgyr40nnxt"
 script = ExtResource("6_8fjmc")
 metadata/_custom_type_script = "uid://bm7fgyr40nnxt"
 
-[node name="FallState" type="Node" parent="MoveStateMachine" unique_id=1129706942]
+[node name="JumpFallState" type="Node" parent="MoveStateMachine" unique_id=738771815]
 script = ExtResource("5_qiwj3")
+metadata/_custom_type_script = "uid://bm7fgyr40nnxt"
+
+[node name="FallState" type="Node" parent="MoveStateMachine" unique_id=1129706942]
+script = ExtResource("7_qiwj3")
 metadata/_custom_type_script = "uid://bm7fgyr40nnxt"

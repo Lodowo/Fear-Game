@@ -41,6 +41,9 @@ func _physics_process(delta: float) -> void:
 	target_speed = horizontal_input *speed
 	
 	floor_damping = 1.0 if is_on_floor() else 0.6
+	if is_on_floor():
+		coyote_jump_available = true
+		coyote_timer.stop()
 	#horizontal movement
 	if horizontal_input != 0:
 		is_turning_around= velocity.x != 0 and signf(horizontal_input) != signf(velocity.x)

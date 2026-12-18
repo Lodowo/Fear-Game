@@ -18,7 +18,12 @@ func physics_update(delta: float)-> void:
 	
 	if player.jump_attempted :
 		state_machine.change_state("jumpstate")
+		
+		
 	elif not player.is_on_floor():
-		state_machine.change_state("fallstate") 
+		state_machine.change_state("fallstate")
+		player.coyote_timer.start()
+		
+		
 	if player.velocity.x == 0:
 			state_machine.change_state("idlestate")
