@@ -1,4 +1,5 @@
 extends State
+class_name FallState
 var has_left_ground: bool = false
 func enter()-> void:
 	print("Entering fall state")

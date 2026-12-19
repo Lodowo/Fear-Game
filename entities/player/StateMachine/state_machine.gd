@@ -7,7 +7,6 @@ func _ready() -> void:
 	#Register all child states
 	for child in get_children():
 		if child is State:
-			print(child)
 			states[child.name.to_lower()] = child
 			child.state_machine = self
 	if initial_state:

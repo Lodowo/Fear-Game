@@ -5,11 +5,17 @@ extends CharacterBody2D
 @export var gravity: float = 1000
 @export var fall_gravity: float = 2000
 @export var jump_velocity: float = -1000
+
+var attack_attempted: bool
+@export var attack_buffer_patience: float = 0.1 
+var attack_timer: Timer
 var input_buffer: Timer
-@export var input_buffer_patience = 0.1
+@export var input_buffer_patience: float = 0.1
+
 @export var coyote_timer_patience = 0.08
 var coyote_timer: Timer
 var coyote_jump_available: bool
+
 var moving_left: bool = false
 var moving_right: bool = false
 var instant_turn_around: bool = true
@@ -18,6 +24,7 @@ var is_turning_around: bool = true
 var target_speed: float = 0
 var floor_damping: float
 var jump_attempted: bool
+
 func _ready() -> void:
 	#setup input buffer timer
 	input_buffer = Timer.new()
@@ -31,12 +38,23 @@ func _ready() -> void:
 	coyote_timer.one_shot = true
 	add_child(coyote_timer)
 	coyote_timer.timeout.connect(coyote_timeout)
+	
+	attack_timer = Timer.new()
+	attack_timer.wait_time = attack_buffer_patience
+	attack_timer.one_shot = true
+	add_child(attack_timer)
+	attack_timer.timeout.connect(attack_timeout)
 
 func coyote_timeout()-> void:
 	coyote_jump_available = false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	#input detection
+	if Input.is_action_just_pressed("attack"):
+		attack_attempted = true
+		attack_timer.start()
+	else:
+		attack_attempted = false
 	horizontal_input= Input.get_axis("move_left","move_right")
 	if Input.is_action_just_pressed("jump"):
 		jump_attempted = true
@@ -56,3 +74,7 @@ func get_custom_gravity()-> float:
 
 func input_timeout()-> void:
 	jump_attempted = false
+
+func attack_timeout()-> void:
+	print("attack over")
+	attack_attempted = false
