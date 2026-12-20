@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://dcgqbduuok22g" path="res://entities/player/AttackStateMachine/attack_state.gd" id="13_afbqv"]
 [ext_resource type="Script" uid="uid://dhjqtmekfx7o2" path="res://entities/player/AttackStateMachine/post_attack_state.gd" id="14_afbqv"]
 [ext_resource type="Script" uid="uid://c862iey2ph2h" path="res://entities/player/AttackStateMachine/idle_state.gd" id="15_gx6sm"]
+[ext_resource type="PackedScene" uid="uid://dwfkas0i3465d" path="res://entities/player/health system/playerhitbox/player_hitbox.tscn" id="16_yqrof"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_symyc"]
 animations = [{
@@ -96,9 +97,14 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gx6sm"]
 size = Vector2(185, 452)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3wlsy"]
+size = Vector2(277, 538)
+
 [node name="Player" type="CharacterBody2D" unique_id=1957332782]
+collision_layer = 3
 script = ExtResource("1_symyc")
-fall_gravity = 5000.0
+gravity = 2000.0
+fall_gravity = 3000.0
 
 [node name="PlayerAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1765428650]
 sprite_frames = SubResource("SpriteFrames_symyc")
@@ -178,6 +184,12 @@ collision_mask = 12
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1220364658]
 position = Vector2(0, -226)
 shape = SubResource("RectangleShape2D_gx6sm")
+
+[node name="Player_Hitbox" parent="." unique_id=244785096 instance=ExtResource("16_yqrof")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player_Hitbox" unique_id=1554373767]
+position = Vector2(279.5, -252)
+shape = SubResource("RectangleShape2D_3wlsy")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="AttackStateMachine/PreAttackState" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="AttackStateMachine/AttackState" method="_on_animation_player_animation_finished"]

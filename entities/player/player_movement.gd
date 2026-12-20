@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var gravity: float = 1000
 @export var fall_gravity: float = 2000
 @export var jump_velocity: float = -1000
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var attack_animated_sprite: AnimatedSprite2D = $AttackAnimatedSprite2D
 
 @export  var health: int = 3
@@ -93,6 +94,6 @@ func attack_timeout()-> void:
 
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
-	if area.is_in_group("hitbox"):
-		print(area.get_script().damage)
+	if area.is_in_group("damage_zone"):
+		health -= area.damage
 		print("player took dmg, health is now: "+ str(health))  

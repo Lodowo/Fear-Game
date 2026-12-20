@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cf03d11m6qqt"]
 
+[ext_resource type="Script" uid="uid://crd7xtdali1rr" path="res://entities/enemy/basic enemy/enemy.gd" id="1_8y0xo"]
 [ext_resource type="Texture2D" uid="uid://borr3skerhm0o" path="res://assets/placeholder/art/enemy/enemy_placeholder.png" id="1_nbgd6"]
-[ext_resource type="PackedScene" uid="uid://bfq8je0gy0ee5" path="res://shared/player_dmg_box.tscn" id="2_dnj0h"]
+[ext_resource type="PackedScene" uid="uid://bfq8je0gy0ee5" path="res://shared/DamageZone.tscn" id="2_dnj0h"]
+[ext_resource type="PackedScene" uid="uid://ccxbai6iim1p1" path="res://entities/enemy/shared/enemy_hurtbox.tscn" id="3_dnj0h"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_03kmi"]
 animations = [{
@@ -20,7 +22,11 @@ size = Vector2(274, 481)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahwwl"]
 size = Vector2(186, 467)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8y0xo"]
+size = Vector2(285, 499)
+
 [node name="Enemy" type="CharacterBody2D" unique_id=456464061]
+script = ExtResource("1_8y0xo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2138369838]
 sprite_frames = SubResource("SpriteFrames_03kmi")
@@ -35,3 +41,11 @@ shape = SubResource("RectangleShape2D_3gb3n")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676551978]
 position = Vector2(0, -233.5)
 shape = SubResource("RectangleShape2D_ahwwl")
+
+[node name="EnemyHurtbox" parent="." unique_id=1868645892 instance=ExtResource("3_dnj0h")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=973764163]
+position = Vector2(-0.5, -239.5)
+shape = SubResource("RectangleShape2D_8y0xo")
+
+[connection signal="area_entered" from="EnemyHurtbox" to="." method="_on_enemy_hurtbox_area_entered"]

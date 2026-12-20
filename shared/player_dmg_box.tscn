@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://bfq8je0gy0ee5"]
-
-[ext_resource type="Script" uid="uid://bdxx27utjj1w5" path="res://shared/player_dmg_box.gd" id="1_cg1og"]
-
-[node name="PlayerDmgBox" type="Area2D" unique_id=1781754350]
-collision_layer = 12
-collision_mask = 2
-script = ExtResource("1_cg1og")

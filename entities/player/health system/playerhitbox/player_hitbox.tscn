@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dwfkas0i3465d"]
+
+[ext_resource type="Script" uid="uid://s60b7h8swbuf" path="res://entities/player/health system/playerhitbox/player_hitbox.gd" id="1_sv7bq"]
+
+[node name="Player_Hitbox" type="Area2D" unique_id=244785096]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_sv7bq")
