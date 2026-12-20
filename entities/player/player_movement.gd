@@ -5,8 +5,11 @@ extends CharacterBody2D
 @export var gravity: float = 1000
 @export var fall_gravity: float = 2000
 @export var jump_velocity: float = -1000
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var attack_animated_sprite: AnimatedSprite2D = $AttackAnimatedSprite2D
+@export var animation_player: AnimationPlayer
+@export var attack_animated_sprite: AnimatedSprite2D
+@export var player_animated_spre: AnimatedSprite2D
+@export var pivot: Node2D
+
 
 @export  var health: int = 3
 
@@ -20,6 +23,7 @@ var input_buffer: Timer
 var coyote_timer: Timer
 var coyote_jump_available: bool
 
+var horizontal_movable: bool = true
 var instant_turn_around: bool = true
 var horizontal_input: float
 var is_turning_around: bool = true
@@ -73,12 +77,7 @@ func _physics_process(_delta: float) -> void:
 		coyote_jump_available = true
 		coyote_timer.stop()
 	
-	if looking_left == true:
-		attack_animated_sprite.offset.x = -256
-		attack_animated_sprite.flip_h = true
-	else:
-		attack_animated_sprite.offset.x = 256
-		attack_animated_sprite.flip_h = false
+
 	#horizontal movement
 	if horizontal_input != 0:
 		is_turning_around= velocity.x != 0 and signf(horizontal_input) != signf(velocity.x)

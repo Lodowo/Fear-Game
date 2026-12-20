@@ -17,6 +17,122 @@
 [ext_resource type="Script" uid="uid://c862iey2ph2h" path="res://entities/player/AttackStateMachine/idle_state.gd" id="15_gx6sm"]
 [ext_resource type="PackedScene" uid="uid://dwfkas0i3465d" path="res://entities/player/health system/playerhitbox/player_hitbox.tscn" id="16_yqrof"]
 
+[sub_resource type="Animation" id="Animation_3wlsy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/Player_Hitbox:monitorable")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/Player_Hitbox/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_afbqv"]
+resource_name = "attackbasic"
+length = 0.08333500434625893
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/Player_Hitbox:monitorable")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_yqrof"]
+resource_name = "idleattackbasic"
+length = 0.001
+step = 0.016666668
+
+[sub_resource type="Animation" id="Animation_gx6sm"]
+resource_name = "postattackbasic"
+length = 0.16666834202576428
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/Player_Hitbox:monitorable")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/Player_Hitbox/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_a1qjk"]
+resource_name = "preattackbasic"
+length = 0.16666834202576428
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/Player_Hitbox:monitorable")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/Player_Hitbox/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j3ovn"]
+_data = {
+&"RESET": SubResource("Animation_3wlsy"),
+&"attackbasic": SubResource("Animation_afbqv"),
+&"idleattackbasic": SubResource("Animation_yqrof"),
+&"postattackbasic": SubResource("Animation_gx6sm"),
+&"preattackbasic": SubResource("Animation_a1qjk")
+}
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_symyc"]
 animations = [{
 "frames": [{
@@ -27,9 +143,6 @@ animations = [{
 "name": &"default",
 "speed": 12.0
 }]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_abrql"]
-size = Vector2(279, 488)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_26q78"]
 animations = [{
@@ -66,54 +179,56 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="Animation" id="Animation_afbqv"]
-resource_name = "attackbasic"
-length = 0.08333500434625893
-step = 0.016666668
-
-[sub_resource type="Animation" id="Animation_yqrof"]
-resource_name = "idleattackbasic"
-length = 0.001
-step = 0.016666668
-
-[sub_resource type="Animation" id="Animation_gx6sm"]
-resource_name = "postattackbasic"
-length = 0.16666834202576428
-step = 0.016666668
-
-[sub_resource type="Animation" id="Animation_a1qjk"]
-resource_name = "preattackbasic"
-length = 0.16666834202576428
-step = 0.016666668
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_j3ovn"]
-_data = {
-&"attackbasic": SubResource("Animation_afbqv"),
-&"idleattackbasic": SubResource("Animation_yqrof"),
-&"postattackbasic": SubResource("Animation_gx6sm"),
-&"preattackbasic": SubResource("Animation_a1qjk")
-}
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gx6sm"]
 size = Vector2(185, 452)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3wlsy"]
 size = Vector2(277, 538)
 
-[node name="Player" type="CharacterBody2D" unique_id=1957332782]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abrql"]
+size = Vector2(279, 488)
+
+[node name="Player" type="CharacterBody2D" unique_id=1957332782 node_paths=PackedStringArray("animation_player", "attack_animated_sprite", "player_animated_spre", "pivot")]
 collision_layer = 3
 script = ExtResource("1_symyc")
 gravity = 2000.0
 fall_gravity = 3000.0
+animation_player = NodePath("Pivot/AnimationPlayer")
+attack_animated_sprite = NodePath("Pivot/AttackAnimatedSprite2D")
+player_animated_spre = NodePath("Pivot/PlayerAnimatedSprite2D")
+pivot = NodePath("Pivot")
 
-[node name="PlayerAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1765428650]
+[node name="Pivot" type="Node2D" parent="." unique_id=1318870930]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot" unique_id=383351218]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_j3ovn")
+
+[node name="PlayerAnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=1765428650]
 sprite_frames = SubResource("SpriteFrames_symyc")
 autoplay = "default"
 offset = Vector2(0, -256)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1153906994]
-position = Vector2(0.5, -244)
-shape = SubResource("RectangleShape2D_abrql")
+[node name="AttackAnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=1746582961]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_26q78")
+animation = &"preattackbasic"
+offset = Vector2(256, -256)
+
+[node name="HurtBox" type="Area2D" parent="Pivot" unique_id=1439194532]
+collision_layer = 2
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HurtBox" unique_id=1220364658]
+position = Vector2(0, -226)
+shape = SubResource("RectangleShape2D_gx6sm")
+
+[node name="Player_Hitbox" parent="Pivot" unique_id=244785096 instance=ExtResource("16_yqrof")]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Player_Hitbox" unique_id=1554373767]
+position = Vector2(279.5, -252)
+shape = SubResource("RectangleShape2D_3wlsy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=386607918]
 position_smoothing_enabled = true
@@ -125,73 +240,66 @@ metadata/_custom_type_script = "uid://5wfnys8vgyio"
 
 [node name="IdleState" type="Node" parent="MoveStateMachine" unique_id=243278254 node_paths=PackedStringArray("player_animated_sprite_2d", "animation_player")]
 script = ExtResource("4_8fjmc")
-player_animated_sprite_2d = NodePath("../../PlayerAnimatedSprite2D")
-animation_player = NodePath("../../AnimationPlayer")
+player_animated_sprite_2d = NodePath("../../Pivot/PlayerAnimatedSprite2D")
+animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://bm7fgyr40nnxt"
 
 [node name="WalkState" type="Node" parent="MoveStateMachine" unique_id=517155468 node_paths=PackedStringArray("player_animated_sprite_2d", "animation_player")]
 script = ExtResource("5_8fjmc")
-player_animated_sprite_2d = NodePath("../../PlayerAnimatedSprite2D")
-animation_player = NodePath("../../AnimationPlayer")
+player_animated_sprite_2d = NodePath("../../Pivot/PlayerAnimatedSprite2D")
+animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://bm7fgyr40nnxt"
 
 [node name="JumpState" type="Node" parent="MoveStateMachine" unique_id=573882119 node_paths=PackedStringArray("player_animated_sprite_2d", "animation_player")]
 script = ExtResource("6_8fjmc")
-player_animated_sprite_2d = NodePath("../../PlayerAnimatedSprite2D")
-animation_player = NodePath("../../AnimationPlayer")
+player_animated_sprite_2d = NodePath("../../Pivot/PlayerAnimatedSprite2D")
+animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://bm7fgyr40nnxt"
 
 [node name="FallState" type="Node" parent="MoveStateMachine" unique_id=1129706942 node_paths=PackedStringArray("player_animated_sprite_2d", "animation_player")]
 script = ExtResource("7_qiwj3")
-player_animated_sprite_2d = NodePath("../../PlayerAnimatedSprite2D")
-animation_player = NodePath("../../AnimationPlayer")
+player_animated_sprite_2d = NodePath("../../Pivot/PlayerAnimatedSprite2D")
+animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://bm7fgyr40nnxt"
-
-[node name="AttackAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1746582961]
-z_index = -1
-sprite_frames = SubResource("SpriteFrames_26q78")
-animation = &"preattackbasic"
-offset = Vector2(256, -256)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=383351218]
-libraries/ = SubResource("AnimationLibrary_j3ovn")
 
 [node name="AttackStateMachine" type="Node" parent="." unique_id=2112113762 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("11_afbqv")
 initial_state = NodePath("IdleState")
 metadata/_custom_type_script = "uid://chjy2aytg0ec0"
 
-[node name="PreAttackState" type="Node" parent="AttackStateMachine" unique_id=7260337]
+[node name="PreAttackState" type="Node" parent="AttackStateMachine" unique_id=7260337 node_paths=PackedStringArray("player", "attack_animated_sprite", "animation_player")]
 script = ExtResource("8_a1qjk")
+player = NodePath("../..")
+attack_animated_sprite = NodePath("../../Pivot/AttackAnimatedSprite2D")
+animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://b0eeh3s74motj"
 
-[node name="AttackState" type="Node" parent="AttackStateMachine" unique_id=1127093543]
+[node name="AttackState" type="Node" parent="AttackStateMachine" unique_id=1127093543 node_paths=PackedStringArray("player", "attack_animated_sprite", "animation_player")]
 script = ExtResource("13_afbqv")
+player = NodePath("../..")
+attack_animated_sprite = NodePath("../../Pivot/AttackAnimatedSprite2D")
+animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://b0eeh3s74motj"
 
-[node name="PostAttackState" type="Node" parent="AttackStateMachine" unique_id=1471774010]
+[node name="PostAttackState" type="Node" parent="AttackStateMachine" unique_id=1471774010 node_paths=PackedStringArray("player", "attack_animated_sprite", "animation_player")]
 script = ExtResource("14_afbqv")
+player = NodePath("../..")
+attack_animated_sprite = NodePath("../../Pivot/AttackAnimatedSprite2D")
+animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://b0eeh3s74motj"
 
-[node name="IdleState" type="Node" parent="AttackStateMachine" unique_id=1338133767]
+[node name="IdleState" type="Node" parent="AttackStateMachine" unique_id=1338133767 node_paths=PackedStringArray("player", "attack_animated_sprite", "animation_player")]
 script = ExtResource("15_gx6sm")
+player = NodePath("../..")
+attack_animated_sprite = NodePath("../../Pivot/AttackAnimatedSprite2D")
+animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://b0eeh3s74motj"
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=1439194532]
-collision_layer = 2
-collision_mask = 12
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1153906994]
+position = Vector2(0.5, -244)
+shape = SubResource("RectangleShape2D_abrql")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1220364658]
-position = Vector2(0, -226)
-shape = SubResource("RectangleShape2D_gx6sm")
-
-[node name="Player_Hitbox" parent="." unique_id=244785096 instance=ExtResource("16_yqrof")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player_Hitbox" unique_id=1554373767]
-position = Vector2(279.5, -252)
-shape = SubResource("RectangleShape2D_3wlsy")
-
-[connection signal="animation_finished" from="AnimationPlayer" to="AttackStateMachine/PreAttackState" method="_on_animation_player_animation_finished"]
-[connection signal="animation_finished" from="AnimationPlayer" to="AttackStateMachine/AttackState" method="_on_animation_player_animation_finished"]
-[connection signal="animation_finished" from="AnimationPlayer" to="AttackStateMachine/PostAttackState" method="_on_animation_player_animation_finished"]
-[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
+[connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/PreAttackState" method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/AttackState" method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/PostAttackState" method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="Pivot/HurtBox" to="." method="_on_hurt_box_area_entered"]

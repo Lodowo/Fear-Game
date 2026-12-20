@@ -230,4 +230,4 @@ scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
 [node name="Enemy" parent="." unique_id=456464061 instance=ExtResource("3_xwkvk")]
-position = Vector2(-1790, -125)
+position = Vector2(-1485, 0)
