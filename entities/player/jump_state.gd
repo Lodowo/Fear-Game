@@ -3,7 +3,7 @@ extends State
 class_name JumpState
 var has_left_ground: bool
 func enter()-> void:
-	print("Enterehunasg jkladfuha state") 
+	pass
 	has_left_ground = true
 	if player.is_on_floor() or player.coyote_jump_available:
 		player.velocity.y = player.jump_velocity

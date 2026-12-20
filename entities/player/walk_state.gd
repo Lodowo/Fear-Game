@@ -2,7 +2,7 @@ extends State
 
 class_name WalkState
 func enter()-> void:
-	print("Entered Walk state")
+	pass
 func physics_update(delta: float)-> void:
 	if player.horizontal_input != 0:
 		#checks if current velocity and targeted velocity are not matching

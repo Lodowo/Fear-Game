@@ -5,6 +5,9 @@ extends CharacterBody2D
 @export var gravity: float = 1000
 @export var fall_gravity: float = 2000
 @export var jump_velocity: float = -1000
+@onready var attack_animated_sprite: AnimatedSprite2D = $AttackAnimatedSprite2D
+
+@export  var health: int = 3
 
 var attack_attempted: bool
 @export var attack_buffer_patience: float = 0.1 
@@ -16,15 +19,13 @@ var input_buffer: Timer
 var coyote_timer: Timer
 var coyote_jump_available: bool
 
-var moving_left: bool = false
-var moving_right: bool = false
 var instant_turn_around: bool = true
 var horizontal_input: float
 var is_turning_around: bool = true
 var target_speed: float = 0
 var floor_damping: float
 var jump_attempted: bool
-
+var looking_left: bool
 func _ready() -> void:
 	#setup input buffer timer
 	input_buffer = Timer.new()
@@ -56,6 +57,11 @@ func _physics_process(_delta: float) -> void:
 	else:
 		attack_attempted = false
 	horizontal_input= Input.get_axis("move_left","move_right")
+	if horizontal_input > 0:
+		looking_left = false
+	elif horizontal_input < 0:
+		looking_left = true
+	
 	if Input.is_action_just_pressed("jump"):
 		jump_attempted = true
 		input_buffer.start()
@@ -65,6 +71,13 @@ func _physics_process(_delta: float) -> void:
 	if is_on_floor():
 		coyote_jump_available = true
 		coyote_timer.stop()
+	
+	if looking_left == true:
+		attack_animated_sprite.offset.x = -256
+		attack_animated_sprite.flip_h = true
+	else:
+		attack_animated_sprite.offset.x = 256
+		attack_animated_sprite.flip_h = false
 	#horizontal movement
 	if horizontal_input != 0:
 		is_turning_around= velocity.x != 0 and signf(horizontal_input) != signf(velocity.x)
@@ -76,5 +89,10 @@ func input_timeout()-> void:
 	jump_attempted = false
 
 func attack_timeout()-> void:
-	print("attack over")
 	attack_attempted = false
+
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("hitbox"):
+		print(area.get_script().damage)
+		print("player took dmg, health is now: "+ str(health))  

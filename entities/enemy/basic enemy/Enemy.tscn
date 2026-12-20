@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cf03d11m6qqt"]
+
+[ext_resource type="Texture2D" uid="uid://borr3skerhm0o" path="res://assets/placeholder/art/enemy/enemy_placeholder.png" id="1_nbgd6"]
+[ext_resource type="PackedScene" uid="uid://bfq8je0gy0ee5" path="res://shared/player_dmg_box.tscn" id="2_dnj0h"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_03kmi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_nbgd6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gb3n"]
+size = Vector2(274, 481)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahwwl"]
+size = Vector2(186, 467)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=456464061]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2138369838]
+sprite_frames = SubResource("SpriteFrames_03kmi")
+offset = Vector2(0, -256)
+
+[node name="PlayerDmgBox" parent="." unique_id=1781754350 instance=ExtResource("2_dnj0h")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDmgBox" unique_id=906120247]
+position = Vector2(2, -240.5)
+shape = SubResource("RectangleShape2D_3gb3n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676551978]
+position = Vector2(0, -233.5)
+shape = SubResource("RectangleShape2D_ahwwl")

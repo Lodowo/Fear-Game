@@ -2,7 +2,7 @@ extends State
 class_name IdleState
 
 func enter():
-	print ("Entering Idle State")
+	pass
 
 func physics_update(delta: float)-> void:
 	if player.horizontal_input !=0:
