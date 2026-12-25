@@ -189,7 +189,7 @@ size = Vector2(277, 538)
 size = Vector2(279, 488)
 
 [node name="Player" type="CharacterBody2D" unique_id=1957332782 node_paths=PackedStringArray("animation_player", "attack_animated_sprite", "player_animated_spre", "pivot")]
-collision_layer = 3
+collision_layer = 19
 script = ExtResource("1_symyc")
 gravity = 2000.0
 fall_gravity = 3000.0

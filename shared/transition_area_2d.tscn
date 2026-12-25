@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b0bnfhv4x1pa5"]
+
+[ext_resource type="Script" uid="uid://bm4we4dcdb8r8" path="res://shared/transition_area_2d.gd" id="1_g3nrn"]
+
+[node name="TransitionArea2D" type="Area2D" unique_id=1206087361]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_g3nrn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

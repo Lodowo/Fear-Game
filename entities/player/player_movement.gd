@@ -32,6 +32,7 @@ var floor_damping: float
 var jump_attempted: bool
 var looking_left: bool
 func _ready() -> void:
+	add_to_group("Player") #used for collision in RoomChangeGlobal
 	#setup input buffer timer
 	input_buffer = Timer.new()
 	input_buffer.wait_time = input_buffer_patience
@@ -50,6 +51,12 @@ func _ready() -> void:
 	attack_timer.one_shot = true
 	add_child(attack_timer)
 	attack_timer.timeout.connect(attack_timeout)
+	#RoomChangeCode
+	if RoomChangeGlobal.activate:
+		global_position = RoomChangeGlobal.player_pos
+		if RoomChangeGlobal.player_jump_on_enter:
+			velocity.y = jump_velocity
+		RoomChangeGlobal.activate = false
 
 func coyote_timeout()-> void:
 	coyote_jump_available = false
