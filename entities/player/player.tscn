@@ -180,13 +180,13 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gx6sm"]
-size = Vector2(185, 452)
+size = Vector2(55, 104)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3wlsy"]
-size = Vector2(277, 538)
+size = Vector2(75.5, 120)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_abrql"]
-size = Vector2(279, 488)
+size = Vector2(58, 106)
 
 [node name="Player" type="CharacterBody2D" unique_id=1957332782 node_paths=PackedStringArray("animation_player", "attack_animated_sprite", "player_animated_spre", "pivot")]
 collision_layer = 19
@@ -205,12 +205,14 @@ root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_j3ovn")
 
 [node name="PlayerAnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=1765428650]
+scale = Vector2(0.222, 0.222)
 sprite_frames = SubResource("SpriteFrames_symyc")
 autoplay = "default"
 offset = Vector2(0, -256)
 
 [node name="AttackAnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=1746582961]
 z_index = -1
+scale = Vector2(0.222, 0.222)
 sprite_frames = SubResource("SpriteFrames_26q78")
 animation = &"preattackbasic"
 offset = Vector2(256, -256)
@@ -220,14 +222,14 @@ collision_layer = 2
 collision_mask = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HurtBox" unique_id=1220364658]
-position = Vector2(0, -226)
+position = Vector2(0.5, -52)
 shape = SubResource("RectangleShape2D_gx6sm")
 
 [node name="Player_Hitbox" parent="Pivot" unique_id=244785096 instance=ExtResource("16_yqrof")]
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Player_Hitbox" unique_id=1554373767]
-position = Vector2(279.5, -252)
+position = Vector2(69.25, -61)
 shape = SubResource("RectangleShape2D_3wlsy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=386607918]
@@ -296,7 +298,7 @@ animation_player = NodePath("../../Pivot/AnimationPlayer")
 metadata/_custom_type_script = "uid://b0eeh3s74motj"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1153906994]
-position = Vector2(0.5, -244)
+position = Vector2(0, -53)
 shape = SubResource("RectangleShape2D_abrql")
 
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/PreAttackState" method="_on_animation_player_animation_finished"]
