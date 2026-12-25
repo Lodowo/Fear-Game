@@ -51,12 +51,6 @@ func _ready() -> void:
 	attack_timer.one_shot = true
 	add_child(attack_timer)
 	attack_timer.timeout.connect(attack_timeout)
-	#RoomChangeCode
-	if RoomChangeGlobal.activate:
-		global_position = RoomChangeGlobal.player_pos
-		if RoomChangeGlobal.player_jump_on_enter:
-			velocity.y = jump_velocity
-		RoomChangeGlobal.activate = false
 
 func coyote_timeout()-> void:
 	coyote_jump_available = false

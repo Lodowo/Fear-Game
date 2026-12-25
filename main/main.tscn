@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cefrxscx2p1t0"]
 
+[ext_resource type="Script" uid="uid://ua7ldcot2hqh" path="res://main/main.gd" id="1_3wy1v"]
 [ext_resource type="PackedScene" uid="uid://bglayijmuoi5i" path="res://entities/player/player.tscn" id="1_53q0u"]
 [ext_resource type="Texture2D" uid="uid://cg6kgoh0bav4n" path="res://icon.svg" id="2_pjrb6"]
 [ext_resource type="PackedScene" uid="uid://cf03d11m6qqt" path="res://entities/enemy/basic enemy/Enemy.tscn" id="3_xwkvk"]
 [ext_resource type="PackedScene" uid="uid://b0bnfhv4x1pa5" path="res://shared/transition_area_2d.tscn" id="4_c651c"]
+[ext_resource type="PackedScene" uid="uid://2l42qwommbma" path="res://world/areas/Toutorial/Room1.tscn" id="5_kfbq2"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_53q0u"]
 
@@ -14,155 +16,163 @@ size = Vector2(184.5, 22)
 size = Vector2(58, 470)
 
 [node name="Main" type="Node" unique_id=41692324]
+script = ExtResource("1_3wy1v")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=441854284]
+[node name="RoomContainer" type="Node2D" parent="." unique_id=1255447837]
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=519126579]
+[node name="Room1" type="Node" parent="RoomContainer" unique_id=825887140]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RoomContainer/Room1" unique_id=441854284]
+
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/StaticBody2D" unique_id=519126579]
 z_index = -2
 scale = Vector2(94.92187, -0.020331327)
 texture = ExtResource("2_pjrb6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=794465504]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/StaticBody2D" unique_id=794465504]
 shape = SubResource("WorldBoundaryShape2D_53q0u")
 
-[node name="objects" type="Node" parent="." unique_id=343535037]
+[node name="objects" type="Node" parent="RoomContainer/Room1" unique_id=343535037]
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="objects" unique_id=703827048]
+[node name="StaticBody2D2" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=703827048]
 position = Vector2(133, -167)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D2" unique_id=858674994]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D2" unique_id=858674994]
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D2" unique_id=1233746964]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D2" unique_id=1233746964]
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D3" type="StaticBody2D" parent="objects" unique_id=1125100829]
+[node name="StaticBody2D3" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=1125100829]
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D3" unique_id=2060677091]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D3" unique_id=2060677091]
 position = Vector2(-91.25, -11)
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D3" unique_id=1587189791]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D3" unique_id=1587189791]
 position = Vector2(-91, -11)
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D4" type="StaticBody2D" parent="objects" unique_id=1446023164]
+[node name="StaticBody2D4" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=1446023164]
 position = Vector2(844, -214)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D4" unique_id=284437260]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D4" unique_id=284437260]
 position = Vector2(-91, -12)
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D4" unique_id=184055060]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D4" unique_id=184055060]
 position = Vector2(-92, -12)
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D5" type="StaticBody2D" parent="objects" unique_id=1271674869]
+[node name="StaticBody2D5" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=1271674869]
 position = Vector2(-473, -484)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D5" unique_id=90534638]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D5" unique_id=90534638]
 position = Vector2(-91, -12)
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D5" unique_id=850657986]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D5" unique_id=850657986]
 position = Vector2(-92, -12)
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D6" type="StaticBody2D" parent="objects" unique_id=1307026293]
+[node name="StaticBody2D6" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=1307026293]
 position = Vector2(-98, -248)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D6" unique_id=599638521]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D6" unique_id=599638521]
 position = Vector2(-91, -12)
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D6" unique_id=1177624096]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D6" unique_id=1177624096]
 position = Vector2(-92, -12)
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D7" type="StaticBody2D" parent="objects" unique_id=1398755406]
+[node name="StaticBody2D7" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=1398755406]
 position = Vector2(433, -434)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D7" unique_id=702011524]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D7" unique_id=702011524]
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D7" unique_id=2088450218]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D7" unique_id=2088450218]
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D8" type="StaticBody2D" parent="objects" unique_id=25932573]
+[node name="StaticBody2D8" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=25932573]
 position = Vector2(-795, -191)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D8" unique_id=434813200]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D8" unique_id=434813200]
 position = Vector2(-91.25, -11)
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D8" unique_id=1429142058]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D8" unique_id=1429142058]
 position = Vector2(-91, -11)
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D9" type="StaticBody2D" parent="objects" unique_id=1550905856]
+[node name="StaticBody2D9" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=1550905856]
 position = Vector2(1127, -463)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D9" unique_id=1045674818]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D9" unique_id=1045674818]
 position = Vector2(-91, -12)
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D9" unique_id=1111905037]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D9" unique_id=1111905037]
 position = Vector2(-92, -12)
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D10" type="StaticBody2D" parent="objects" unique_id=654919161]
+[node name="StaticBody2D10" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=654919161]
 position = Vector2(206, -605)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D10" unique_id=117915174]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D10" unique_id=117915174]
 position = Vector2(-91, -12)
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D10" unique_id=1876481788]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D10" unique_id=1876481788]
 position = Vector2(-92, -12)
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="StaticBody2D11" type="StaticBody2D" parent="objects" unique_id=275245224]
+[node name="StaticBody2D11" type="StaticBody2D" parent="RoomContainer/Room1/objects" unique_id=275245224]
 position = Vector2(3960.0002, -3176)
 rotation = -0.6195919
 scale = Vector2(22, 1)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D11" unique_id=51377012]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/objects/StaticBody2D11" unique_id=51377012]
 position = Vector2(-91, -12)
 shape = SubResource("RectangleShape2D_xwkvk")
 
-[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D11" unique_id=1747555191]
+[node name="Sprite2D" type="Sprite2D" parent="RoomContainer/Room1/objects/StaticBody2D11" unique_id=1747555191]
 position = Vector2(-92, -12)
 scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("2_pjrb6")
 
-[node name="Enemy" parent="." unique_id=456464061 instance=ExtResource("3_xwkvk")]
+[node name="Enemy" parent="RoomContainer/Room1" unique_id=456464061 instance=ExtResource("3_xwkvk")]
 position = Vector2(-1485, 0)
 
-[node name="TransitionArea2D" parent="." unique_id=1206087361 instance=ExtResource("4_c651c")]
+[node name="TransitionArea2D" parent="RoomContainer/Room1" unique_id=1206087361 instance=ExtResource("4_c651c")]
 position = Vector2(1920, 0)
-connected_room = "res://world/areas/Toutorial/Room1.tscn"
+connected_room = ExtResource("5_kfbq2")
+player_jump_on_enter = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea2D" unique_id=211833169]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomContainer/Room1/TransitionArea2D" unique_id=211833169]
 position = Vector2(0, -236)
 shape = SubResource("RectangleShape2D_3wy1v")
 
-[node name="Player" parent="." unique_id=1957332782 instance=ExtResource("1_53q0u")]
+[node name="Player" parent="RoomContainer/Room1" unique_id=1957332782 instance=ExtResource("1_53q0u")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=47299354]
