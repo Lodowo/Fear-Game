@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://crd7xtdali1rr" path="res://entities/enemy/basic enemy/enemy.gd" id="1_8y0xo"]
 [ext_resource type="Texture2D" uid="uid://borr3skerhm0o" path="res://assets/placeholder/art/enemy/enemy_placeholder.png" id="1_nbgd6"]
-[ext_resource type="PackedScene" uid="uid://bfq8je0gy0ee5" path="res://shared/DamageZone.tscn" id="2_dnj0h"]
-[ext_resource type="PackedScene" uid="uid://ccxbai6iim1p1" path="res://entities/enemy/shared/enemy_hurtbox.tscn" id="3_dnj0h"]
+[ext_resource type="Script" uid="uid://svecp40dlmh5" path="res://shared/HurtBoxComponent.gd" id="3_dnj0h"]
+[ext_resource type="Script" uid="uid://b773fy1etus1s" path="res://shared/HealthComponent.gd" id="4_8y0xo"]
+[ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://shared/HitboxComponent.gd" id="5_ew8d8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_03kmi"]
 animations = [{
@@ -16,14 +17,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gb3n"]
-size = Vector2(274, 481)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahwwl"]
 size = Vector2(186, 467)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8y0xo"]
-size = Vector2(285, 499)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ew8d8"]
+size = Vector2(232, 475)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpqoe"]
+size = Vector2(500, 511)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=456464061]
 script = ExtResource("1_8y0xo")
@@ -32,20 +33,33 @@ script = ExtResource("1_8y0xo")
 sprite_frames = SubResource("SpriteFrames_03kmi")
 offset = Vector2(0, -256)
 
-[node name="PlayerDmgBox" parent="." unique_id=1781754350 instance=ExtResource("2_dnj0h")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDmgBox" unique_id=906120247]
-position = Vector2(2, -240.5)
-shape = SubResource("RectangleShape2D_3gb3n")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676551978]
 position = Vector2(0, -233.5)
 shape = SubResource("RectangleShape2D_ahwwl")
 
-[node name="EnemyHurtbox" parent="." unique_id=1868645892 instance=ExtResource("3_dnj0h")]
+[node name="HealthComponent" type="Node" parent="." unique_id=213625248]
+script = ExtResource("4_8y0xo")
+max_health = 20.0
+metadata/_custom_type_script = "uid://b773fy1etus1s"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=973764163]
-position = Vector2(-0.5, -239.5)
-shape = SubResource("RectangleShape2D_8y0xo")
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=1784895480]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_ew8d8")
+metadata/_custom_type_script = "uid://0p4qhncs0oo"
 
-[connection signal="area_entered" from="EnemyHurtbox" to="." method="_on_enemy_hurtbox_area_entered"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=800020214]
+position = Vector2(2, -238.5)
+shape = SubResource("RectangleShape2D_ew8d8")
+debug_color = Color(0.7743129, 0.14695805, 1, 0.41960785)
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1574615915 node_paths=PackedStringArray("health_component")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_dnj0h")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://svecp40dlmh5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=550924254]
+position = Vector2(-108, -245.5)
+shape = SubResource("RectangleShape2D_lpqoe")

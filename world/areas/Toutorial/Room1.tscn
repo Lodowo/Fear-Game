@@ -156,7 +156,7 @@ scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("1_ph8o8")
 
 [node name="Enemy" parent="." unique_id=456464061 instance=ExtResource("2_ih4dl")]
-position = Vector2(-1485, 0)
+position = Vector2(1201, -6)
 
 [node name="TransitionArea2D" parent="." unique_id=1206087361 instance=ExtResource("3_alq4y")]
 position = Vector2(1920, 0)

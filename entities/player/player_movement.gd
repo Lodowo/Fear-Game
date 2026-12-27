@@ -32,6 +32,7 @@ var floor_damping: float
 var jump_attempted: bool
 var looking_left: bool
 func _ready() -> void:
+	$HealthComponent.died.connect(on_died)
 	add_to_group("Player") #used for collision in RoomChangeGlobal
 	#setup input buffer timer
 	input_buffer = Timer.new()
@@ -93,7 +94,5 @@ func attack_timeout()-> void:
 	attack_attempted = false
 
 
-func _on_hurt_box_area_entered(area: Area2D) -> void:
-	if area.is_in_group("damage_zone"):
-		health -= area.damage
-		print("player took dmg, health is now: "+ str(health))  
+func on_died()-> void:
+	queue_free()
