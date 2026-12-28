@@ -10,3 +10,4 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		RoomChangeGlobal.request_room_change.call_deferred(connected_room, player_pos, player_jump_on_enter)
+		

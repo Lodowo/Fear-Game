@@ -10,6 +10,7 @@ extends CharacterBody2D
 @export var player_animated_spre: AnimatedSprite2D
 @export var pivot: Node2D
 
+@export var inventory: Inventory
 
 @export  var health: int = 3
 
