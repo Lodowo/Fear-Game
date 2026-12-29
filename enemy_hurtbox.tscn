@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://bk2k8jtn6vdb8"]
-
-[node name="EnemyHurtbox" type="Area2D" unique_id=1868645892]
-collision_layer = 4
-collision_mask = 2

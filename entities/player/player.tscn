@@ -16,10 +16,11 @@
 [ext_resource type="Script" uid="uid://dcgqbduuok22g" path="res://entities/player/AttackStateMachine/attack_state.gd" id="13_afbqv"]
 [ext_resource type="Script" uid="uid://dhjqtmekfx7o2" path="res://entities/player/AttackStateMachine/post_attack_state.gd" id="14_afbqv"]
 [ext_resource type="Script" uid="uid://c862iey2ph2h" path="res://entities/player/AttackStateMachine/idle_state.gd" id="15_gx6sm"]
-[ext_resource type="Script" uid="uid://b773fy1etus1s" path="res://shared/HealthComponent.gd" id="16_3wlsy"]
-[ext_resource type="Script" uid="uid://svecp40dlmh5" path="res://shared/HurtBoxComponent.gd" id="18_b2kln"]
-[ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://shared/HitboxComponent.gd" id="18_we0b7"]
+[ext_resource type="Script" uid="uid://b773fy1etus1s" path="res://shared/Components/HurtHitBox/HealthComponent.gd" id="16_3wlsy"]
+[ext_resource type="Script" uid="uid://svecp40dlmh5" path="res://shared/Components/HurtHitBox/HurtBoxComponent.gd" id="18_b2kln"]
+[ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://shared/Components/HurtHitBox/HitboxComponent.gd" id="18_we0b7"]
 [ext_resource type="PackedScene" uid="uid://b3frujry1cp16" path="res://shared/Inventory/Player/player_inventory_ui.tscn" id="20_mtric"]
+[ext_resource type="Script" uid="uid://cq6ki3j1uyvvg" path="res://shared/CollectionSystem/Components/CollectionAreaComponent.gd" id="21_eyb6c"]
 
 [sub_resource type="Animation" id="Animation_3wlsy"]
 length = 0.001
@@ -143,6 +144,9 @@ size = Vector2(58, 106)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mtric"]
 size = Vector2(54, 104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_221hk"]
+size = Vector2(66, 112)
 
 [node name="Player" type="CharacterBody2D" unique_id=1957332782 node_paths=PackedStringArray("animation_player", "attack_animated_sprite", "player_animated_spre", "pivot")]
 collision_layer = 19
@@ -271,6 +275,16 @@ position = Vector2(0, -52)
 shape = SubResource("RectangleShape2D_mtric")
 
 [node name="Inventory_UI" parent="." unique_id=356642352 instance=ExtResource("20_mtric")]
+
+[node name="CollectionAreaComponent" type="Area2D" parent="." unique_id=309658275]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("21_eyb6c")
+metadata/_custom_type_script = "uid://cq6ki3j1uyvvg"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionAreaComponent" unique_id=357434432]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_221hk")
 
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/PreAttackState" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/AttackState" method="_on_animation_player_animation_finished"]

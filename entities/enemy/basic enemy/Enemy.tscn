@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://crd7xtdali1rr" path="res://entities/enemy/basic enemy/enemy.gd" id="1_8y0xo"]
 [ext_resource type="Texture2D" uid="uid://borr3skerhm0o" path="res://assets/placeholder/art/enemy/enemy_placeholder.png" id="1_nbgd6"]
-[ext_resource type="Script" uid="uid://svecp40dlmh5" path="res://shared/HurtBoxComponent.gd" id="3_dnj0h"]
-[ext_resource type="Script" uid="uid://b773fy1etus1s" path="res://shared/HealthComponent.gd" id="4_8y0xo"]
-[ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://shared/HitboxComponent.gd" id="5_ew8d8"]
+[ext_resource type="Script" uid="uid://svecp40dlmh5" path="res://shared/Components/HurtHitBox/HurtBoxComponent.gd" id="3_dnj0h"]
+[ext_resource type="Script" uid="uid://b773fy1etus1s" path="res://shared/Components/HurtHitBox/HealthComponent.gd" id="4_8y0xo"]
+[ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://shared/Components/HurtHitBox/HitboxComponent.gd" id="5_ew8d8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_03kmi"]
 animations = [{

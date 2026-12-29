@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 RoomChangeGlobal="*uid://1onfkw81dll1"
+EconomyManager="*uid://cwy4rwn81fyar"
 
 [debug]
 
@@ -214,6 +215,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 2d_physics/layer_3="enemies"
 2d_physics/layer_4="hazards"
 2d_physics/layer_5="Transitions"
+2d_physics/layer_6="PlayerCollectables"
 
 [physics]
 
