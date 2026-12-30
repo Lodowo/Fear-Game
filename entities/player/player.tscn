@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://shared/Components/HurtHitBox/HitboxComponent.gd" id="18_we0b7"]
 [ext_resource type="Script" uid="uid://bybbhwk6u8te3" path="res://shared/InventorySystem/inventory_component.gd" id="21_221hk"]
 [ext_resource type="Script" uid="uid://cq6ki3j1uyvvg" path="res://shared/CollectionSystem/Components/CollectionAreaComponent.gd" id="21_eyb6c"]
+[ext_resource type="PackedScene" uid="uid://bncwco3gcibug" path="res://shared/InventorySystem/player_ui/player_ui.tscn" id="21_ghoj8"]
 
 [sub_resource type="Animation" id="Animation_3wlsy"]
 length = 0.001
@@ -145,6 +146,7 @@ size = Vector2(58, 106)
 size = Vector2(54, 104)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eyb6c"]
+size = Vector2(65.5, 112)
 
 [node name="Player" type="CharacterBody2D" unique_id=1957332782 node_paths=PackedStringArray("animation_player", "attack_animated_sprite", "player_animated_spre", "pivot")]
 collision_layer = 19
@@ -272,16 +274,22 @@ position = Vector2(0, -52)
 shape = SubResource("RectangleShape2D_mtric")
 
 [node name="CollectionAreaComponent" type="Area2D" parent="." unique_id=484092632 node_paths=PackedStringArray("inventory")]
+collision_layer = 32
+collision_mask = 0
 script = ExtResource("21_eyb6c")
 inventory = NodePath("../InventoryComponent")
 metadata/_custom_type_script = "uid://cq6ki3j1uyvvg"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionAreaComponent" unique_id=142390264]
+position = Vector2(0.25, -54)
 shape = SubResource("RectangleShape2D_eyb6c")
 
 [node name="InventoryComponent" type="Node" parent="." unique_id=877495601]
 script = ExtResource("21_221hk")
 metadata/_custom_type_script = "uid://bybbhwk6u8te3"
+
+[node name="PlayerInventoryUI" parent="." unique_id=1311992194 node_paths=PackedStringArray("inventory") instance=ExtResource("21_ghoj8")]
+inventory = NodePath("../InventoryComponent")
 
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/PreAttackState" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/AttackState" method="_on_animation_player_animation_finished"]

@@ -6,7 +6,7 @@ class_name CollectionAreaComponent
 
 var inv_placeholder_has_space:bool = true
 
-func collection_requested(pickup_data: PickupData, area: Area2D)-> bool:
+func collection_requested(pickup_data: PickupData,)-> bool:
 	if not inventory:
 		push_error("No inventory in export var")
 		return false

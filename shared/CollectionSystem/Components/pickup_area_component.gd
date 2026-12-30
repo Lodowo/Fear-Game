@@ -1,5 +1,6 @@
 extends Area2D
 
+class_name PickupArea
 
 @export var pickup_data: PickupData
 @export var delete_after_collection: bool = true
@@ -20,7 +21,7 @@ func on_area_entered(area: Area2D)-> void:
 		return
 	if !collected:
 		if area.has_method("collection_requested"):
-			accepted = area.collection_requested(pickup_data, area)
+			accepted = area.collection_requested(pickup_data)
 		if accepted:
 			collected = true
 			if delete_after_collection:
