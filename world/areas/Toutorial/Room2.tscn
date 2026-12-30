@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://2l42qwommbma"]
 
 [ext_resource type="PackedScene" uid="uid://bglayijmuoi5i" path="res://entities/player/player.tscn" id="1_83rkg"]
+[ext_resource type="Texture2D" uid="uid://cg6kgoh0bav4n" path="res://icon.svg" id="2_osauc"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_is7mm"]
 
-[node name="Room1" type="Node2D" unique_id=1760185824]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bys6"]
+size = Vector2(184.5, 22)
+
+[node name="Room2" type="Node2D" unique_id=1760185824]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=416398160]
 
@@ -12,3 +16,182 @@
 shape = SubResource("WorldBoundaryShape2D_is7mm")
 
 [node name="Player" parent="." unique_id=1957332782 instance=ExtResource("1_83rkg")]
+
+[node name="objects" type="Node" parent="." unique_id=1668338693]
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="objects" unique_id=980996301]
+position = Vector2(697, -514)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D2" unique_id=670218897]
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D2" unique_id=1236350719]
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="objects" unique_id=1127661352]
+position = Vector2(-113, -729)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D3" unique_id=1337937260]
+position = Vector2(-91.25, -11)
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D3" unique_id=1039871905]
+position = Vector2(-91, -11)
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="objects" unique_id=1860960554]
+position = Vector2(1234, -771)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D4" unique_id=148756402]
+position = Vector2(-91, -12)
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D4" unique_id=1849223026]
+position = Vector2(-92, -12)
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="objects" unique_id=1685179230]
+position = Vector2(-526, -560)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D5" unique_id=727812869]
+position = Vector2(-91, -12)
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D5" unique_id=1876052759]
+position = Vector2(-92, -12)
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="objects" unique_id=1702303618]
+position = Vector2(-535, -326)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D6" unique_id=693333875]
+position = Vector2(-91, -12)
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D6" unique_id=1815723454]
+position = Vector2(-92, -12)
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="objects" unique_id=1847447954]
+position = Vector2(962, -621)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D7" unique_id=2059395181]
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D7" unique_id=1724831858]
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="objects" unique_id=439793661]
+position = Vector2(-265, -157)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D8" unique_id=1887756234]
+position = Vector2(-91.25, -11)
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D8" unique_id=1801307836]
+position = Vector2(-91, -11)
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="StaticBody2D9" type="StaticBody2D" parent="objects" unique_id=1872038744]
+position = Vector2(1440, -841)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D9" unique_id=1895504375]
+position = Vector2(-91, -12)
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D9" unique_id=1630032253]
+position = Vector2(-92, -12)
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="StaticBody2D10" type="StaticBody2D" parent="objects" unique_id=509852172]
+position = Vector2(276, -554)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D10" unique_id=1494544867]
+position = Vector2(-91, -12)
+shape = SubResource("RectangleShape2D_6bys6")
+
+[node name="Sprite2D" type="Sprite2D" parent="objects/StaticBody2D10" unique_id=1470277683]
+position = Vector2(-92, -12)
+scale = Vector2(1.4375, 0.1875)
+texture = ExtResource("2_osauc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=282672062]
+offset_left = -4030.0
+offset_top = -1.0
+offset_right = 1911.0
+offset_bottom = 1.0
+
+[node name="Label" type="Label" parent="." unique_id=670258077]
+offset_left = 1055.0
+offset_top = -1132.0
+offset_right = 1522.0
+offset_bottom = -927.0
+text = "Congrats you beat the rly rly 
+hard parkour I dont have 
+more rly cool content for  
+you but thanks for staying 
+till the end 
+even though this is trash and 
+I know that but I will keep working on it 
+"
+
+[node name="Label2" type="Label" parent="." unique_id=813857629]
+offset_left = -169.0
+offset_top = -214.99998
+offset_right = -74.0
+offset_bottom = -191.99998
+rotation = 0.71352166
+text = "<---  Parkour"
+
+[node name="Label4" type="Label" parent="." unique_id=1022282619]
+offset_left = -449.0
+offset_top = -335.0
+offset_right = -354.0
+offset_bottom = -312.0
+rotation = 1.5771492
+text = "<---  Parkour"
+
+[node name="Label5" type="Label" parent="." unique_id=1055009900]
+offset_left = -372.0
+offset_top = -566.0
+offset_right = -277.0
+offset_bottom = -543.0
+rotation = 2.5726395
+text = "<---  Parkour"
+
+[node name="Label6" type="Label" parent="." unique_id=1312314237]
+offset_left = 173.0
+offset_top = -694.0
+offset_right = 268.0
+offset_bottom = -671.0
+rotation = -0.0561018
+text = "Keep going you are ´really close"
+
+[node name="Label3" type="Label" parent="." unique_id=1526488309]
+offset_top = -346.0
+offset_right = 427.0
+offset_bottom = -193.0
+text = "the room change system so I can easily switch rooms
+
+And the playermovement with things like Coyote Timer
+and Input buffer (sadly I have to redo it  so its easier to 
+add more effects and abilities like a dash orb or
+ double jump easier 
+This is also what im currently doing"

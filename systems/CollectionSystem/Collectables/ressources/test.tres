@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PickupData" format=3 uid="uid://d1ybf1h6ifouc"]
 
-[ext_resource type="Script" uid="uid://xf0qwuctfomn" path="res://shared/CollectionSystem/PickupData.gd" id="1_2u6nk"]
+[ext_resource type="Script" uid="uid://xf0qwuctfomn" path="res://systems/CollectionSystem/PickupData.gd" id="1_2u6nk"]
 
 [resource]
 script = ExtResource("1_2u6nk")

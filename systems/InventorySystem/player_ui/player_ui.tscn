@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bncwco3gcibug"]
 
-[ext_resource type="Script" uid="uid://coec618ekfn2t" path="res://shared/Components/Inventory/inventory_ui_setup_component.gd" id="2_jfrgg"]
+[ext_resource type="Script" uid="uid://coec618ekfn2t" path="res://systems/Components/Inventory/inventory_ui_setup_component.gd" id="2_jfrgg"]
 
 [node name="PlayerInventoryUI" type="Control" unique_id=1311992194]
 layout_mode = 3

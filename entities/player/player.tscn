@@ -15,12 +15,13 @@
 [ext_resource type="Script" uid="uid://dcgqbduuok22g" path="res://entities/player/AttackStateMachine/attack_state.gd" id="13_afbqv"]
 [ext_resource type="Script" uid="uid://dhjqtmekfx7o2" path="res://entities/player/AttackStateMachine/post_attack_state.gd" id="14_afbqv"]
 [ext_resource type="Script" uid="uid://c862iey2ph2h" path="res://entities/player/AttackStateMachine/idle_state.gd" id="15_gx6sm"]
-[ext_resource type="Script" uid="uid://b773fy1etus1s" path="res://shared/Components/HurtHitBox/HealthComponent.gd" id="16_3wlsy"]
-[ext_resource type="Script" uid="uid://svecp40dlmh5" path="res://shared/Components/HurtHitBox/HurtBoxComponent.gd" id="18_b2kln"]
-[ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://shared/Components/HurtHitBox/HitboxComponent.gd" id="18_we0b7"]
-[ext_resource type="Script" uid="uid://bybbhwk6u8te3" path="res://shared/InventorySystem/inventory_component.gd" id="21_221hk"]
-[ext_resource type="Script" uid="uid://cq6ki3j1uyvvg" path="res://shared/CollectionSystem/Components/CollectionAreaComponent.gd" id="21_eyb6c"]
-[ext_resource type="PackedScene" uid="uid://bncwco3gcibug" path="res://shared/InventorySystem/player_ui/player_ui.tscn" id="21_ghoj8"]
+[ext_resource type="Script" uid="uid://b773fy1etus1s" path="res://systems/Components/HurtHitBox/HealthComponent.gd" id="16_3wlsy"]
+[ext_resource type="Script" uid="uid://svecp40dlmh5" path="res://systems/Components/HurtHitBox/HurtBoxComponent.gd" id="18_b2kln"]
+[ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://systems/Components/HurtHitBox/HitboxComponent.gd" id="18_we0b7"]
+[ext_resource type="Script" uid="uid://bybbhwk6u8te3" path="res://systems/InventorySystem/inventory_component.gd" id="21_221hk"]
+[ext_resource type="Script" uid="uid://cq6ki3j1uyvvg" path="res://systems/CollectionSystem/Components/CollectionAreaComponent.gd" id="21_eyb6c"]
+[ext_resource type="PackedScene" uid="uid://bncwco3gcibug" path="res://systems/InventorySystem/player_ui/player_ui.tscn" id="21_ghoj8"]
+[ext_resource type="Script" uid="uid://beoe1mqbwh656" path="res://entities/player/label.gd" id="22_221hk"]
 
 [sub_resource type="Animation" id="Animation_3wlsy"]
 length = 0.001
@@ -58,6 +59,18 @@ tracks/0/keys = {
 resource_name = "idleattackbasic"
 length = 0.001
 step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/HitboxComponent/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_gx6sm"]
 resource_name = "postattackbasic"
@@ -80,6 +93,18 @@ tracks/0/keys = {
 resource_name = "preattackbasic"
 length = 0.16666834202576428
 step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/HitboxComponent/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_j3ovn"]
 _data = {
@@ -137,7 +162,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b2kln"]
-size = Vector2(56, 114)
+size = Vector2(99, 114)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_abrql"]
 size = Vector2(58, 106)
@@ -147,6 +172,11 @@ size = Vector2(54, 104)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eyb6c"]
 size = Vector2(65.5, 112)
+
+[sub_resource type="LabelSettings" id="LabelSettings_221hk"]
+font_color = Color(0.76189554, 0, 0.1564894, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=1957332782 node_paths=PackedStringArray("animation_player", "attack_animated_sprite", "player_animated_spre", "pivot")]
 collision_layer = 19
@@ -184,7 +214,7 @@ script = ExtResource("18_we0b7")
 metadata/_custom_type_script = "uid://0p4qhncs0oo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitboxComponent" unique_id=1238624053]
-position = Vector2(59, -57)
+position = Vector2(80.5, -57)
 shape = SubResource("RectangleShape2D_b2kln")
 disabled = true
 
@@ -290,6 +320,16 @@ metadata/_custom_type_script = "uid://bybbhwk6u8te3"
 
 [node name="PlayerInventoryUI" parent="." unique_id=1311992194 node_paths=PackedStringArray("inventory") instance=ExtResource("21_ghoj8")]
 inventory = NodePath("../InventoryComponent")
+
+[node name="Label" type="Label" parent="." unique_id=2119161845]
+offset_left = -27.0
+offset_top = -99.0
+offset_right = 25.0
+offset_bottom = -50.0
+text = "Health
+"
+label_settings = SubResource("LabelSettings_221hk")
+script = ExtResource("22_221hk")
 
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/PreAttackState" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/AttackState" method="_on_animation_player_animation_finished"]

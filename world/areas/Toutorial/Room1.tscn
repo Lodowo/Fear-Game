@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bglayijmuoi5i" path="res://entities/player/player.tscn" id="1_83rkg"]
 [ext_resource type="Texture2D" uid="uid://cg6kgoh0bav4n" path="res://icon.svg" id="1_ph8o8"]
 [ext_resource type="PackedScene" uid="uid://cf03d11m6qqt" path="res://entities/enemy/basic enemy/Enemy.tscn" id="2_ih4dl"]
-[ext_resource type="PackedScene" uid="uid://b0bnfhv4x1pa5" path="res://shared/transition_area_2d.tscn" id="3_alq4y"]
+[ext_resource type="PackedScene" uid="uid://b0bnfhv4x1pa5" path="res://systems/transition_area_2d.tscn" id="3_alq4y"]
 [ext_resource type="PackedScene" uid="uid://2l42qwommbma" path="res://world/areas/Toutorial/Room2.tscn" id="4_ih4dl"]
-[ext_resource type="PackedScene" uid="uid://1y1n1jcq4aky" path="res://shared/CollectionSystem/Collectables/scenes/test.tscn" id="6_alq4y"]
+[ext_resource type="PackedScene" uid="uid://1y1n1jcq4aky" path="res://systems/CollectionSystem/Collectables/scenes/test.tscn" id="6_alq4y"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_53q0u"]
 
@@ -66,7 +66,7 @@ scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("1_ph8o8")
 
 [node name="StaticBody2D5" type="StaticBody2D" parent="objects" unique_id=1790331819]
-position = Vector2(-473, -484)
+position = Vector2(-493, -331)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D5" unique_id=699853442]
@@ -92,7 +92,7 @@ scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("1_ph8o8")
 
 [node name="StaticBody2D7" type="StaticBody2D" parent="objects" unique_id=2129009171]
-position = Vector2(433, -434)
+position = Vector2(-131, -399)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D7" unique_id=1198063155]
@@ -116,7 +116,7 @@ scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("1_ph8o8")
 
 [node name="StaticBody2D9" type="StaticBody2D" parent="objects" unique_id=1720870440]
-position = Vector2(1127, -463)
+position = Vector2(1124, -339)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D9" unique_id=1729255769]
@@ -129,7 +129,7 @@ scale = Vector2(1.4375, 0.1875)
 texture = ExtResource("1_ph8o8")
 
 [node name="StaticBody2D10" type="StaticBody2D" parent="objects" unique_id=1359794438]
-position = Vector2(206, -605)
+position = Vector2(-263, -461)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="objects/StaticBody2D10" unique_id=647371756]
@@ -159,14 +159,33 @@ texture = ExtResource("1_ph8o8")
 [node name="Enemy" parent="." unique_id=456464061 instance=ExtResource("2_ih4dl")]
 position = Vector2(1201, -6)
 
+[node name="Enemy2" parent="." unique_id=1517599724 instance=ExtResource("2_ih4dl")]
+position = Vector2(870.0001, -6)
+
+[node name="Enemy4" parent="." unique_id=1783871385 instance=ExtResource("2_ih4dl")]
+position = Vector2(574.00006, -4)
+
+[node name="Enemy5" parent="." unique_id=648563540 instance=ExtResource("2_ih4dl")]
+position = Vector2(986, -372.00006)
+
+[node name="Enemy3" parent="." unique_id=614721525 instance=ExtResource("2_ih4dl")]
+position = Vector2(756.0001, -243)
+
 [node name="TransitionArea2D" parent="." unique_id=1206087361 instance=ExtResource("3_alq4y")]
 position = Vector2(1920, 0)
 connected_room = ExtResource("4_ih4dl")
 player_jump_on_enter = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea2D" unique_id=2009463655]
-position = Vector2(0, -236)
+position = Vector2(-608, -235)
 shape = SubResource("RectangleShape2D_3wy1v")
+
+[node name="ColorRect" type="ColorRect" parent="TransitionArea2D" unique_id=2062408838]
+offset_left = -638.0
+offset_top = -469.0
+offset_right = -578.0
+offset_bottom = -1.0
+color = Color(0.28612804, 0.14064544, 0.39894715, 1)
 
 [node name="Player" parent="." unique_id=1957332782 instance=ExtResource("1_83rkg")]
 
@@ -176,4 +195,45 @@ shape = SubResource("RectangleShape2D_3wy1v")
 position = Vector2(-709, -76)
 
 [node name="Test2" parent="." unique_id=49749003 instance=ExtResource("6_alq4y")]
-position = Vector2(-414, -80)
+position = Vector2(-486, -43)
+
+[node name="Label" type="Label" parent="." unique_id=741900506]
+offset_left = -394.0
+offset_top = -373.0
+offset_right = 544.0
+offset_bottom = -272.0
+text = "Hello
+I know its not much because I did systems and because 
+im still working on them I caant really make the gameplay and Art
+
+
+TO MOVE press A,D and Space to jump attack is leftclick"
+
+[node name="Label2" type="Label" parent="." unique_id=129054123]
+offset_left = -957.0
+offset_top = -241.0
+offset_right = -583.0
+offset_bottom = -62.0
+text = "I did a pickupsystem so I 
+can easily add an item an 
+selected if it should be currency an effect(still in 
+work) or an item 
+for the inventory you can 
+test it with the things on floor
+"
+
+[node name="Label3" type="Label" parent="." unique_id=403185906]
+offset_left = 417.0
+offset_top = -299.0
+offset_right = 699.0
+offset_bottom = -224.0
+text = "I did a damage system 
+which you can test with the enemies(also placeholder)
+but dont die or you'll have to restart"
+
+[node name="Label4" type="Label" parent="." unique_id=1009345500]
+offset_left = 175.0
+offset_top = -271.0
+offset_right = 594.0
+offset_bottom = -196.0
+text = "---> to next room"

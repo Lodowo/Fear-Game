@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbgoddxgs0up7"]
 
-[ext_resource type="Script" uid="uid://i04n32pbnb6s" path="res://shared/CollectionSystem/Components/pickup_area_component.gd" id="1_kj6yi"]
+[ext_resource type="Script" uid="uid://i04n32pbnb6s" path="res://systems/CollectionSystem/Components/pickup_area_component.gd" id="1_kj6yi"]
 
 [node name="PickupAreaComponent" type="Area2D" unique_id=1433224793]
 script = ExtResource("1_kj6yi")
