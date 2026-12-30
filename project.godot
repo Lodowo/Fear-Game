@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 RoomChangeGlobal="*uid://1onfkw81dll1"
 EconomyManager="*uid://cwy4rwn81fyar"
+ItemIDs="*uid://yjgeegvmvsfg"
 
 [debug]
 

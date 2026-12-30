@@ -20,8 +20,8 @@ func on_area_entered(area: Area2D)-> void:
 		return
 	if !collected:
 		if area.has_method("collection_requested"):
-			accepted = area.collection_requested(pickup_data)
-		if accepted: 
+			accepted = area.collection_requested(pickup_data, area)
+		if accepted:
 			collected = true
 			if delete_after_collection:
 				print("gets_deleteted")

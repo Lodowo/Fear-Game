@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cpdg80jwmptij" path="res://entities/player/player_movement.gd" id="1_symyc"]
 [ext_resource type="Texture2D" uid="uid://cdwxda8eb11mo" path="res://assets/placeholder/art/player/player_placeholder.png" id="2_abrql"]
-[ext_resource type="Resource" uid="uid://clf61jitxy7wc" path="res://shared/Inventory/Player/PlayerInventory.tres" id="2_we0b7"]
 [ext_resource type="Script" uid="uid://5wfnys8vgyio" path="res://entities/player/StateMachine/state_machine.gd" id="3_fkugw"]
 [ext_resource type="Script" uid="uid://ddv5bob3j0ne5" path="res://entities/player/StateMachine/idle_state.gd" id="4_8fjmc"]
 [ext_resource type="Script" uid="uid://dg3yiq2vr4h4v" path="res://entities/player/walk_state.gd" id="5_8fjmc"]
@@ -19,7 +18,7 @@
 [ext_resource type="Script" uid="uid://b773fy1etus1s" path="res://shared/Components/HurtHitBox/HealthComponent.gd" id="16_3wlsy"]
 [ext_resource type="Script" uid="uid://svecp40dlmh5" path="res://shared/Components/HurtHitBox/HurtBoxComponent.gd" id="18_b2kln"]
 [ext_resource type="Script" uid="uid://0p4qhncs0oo" path="res://shared/Components/HurtHitBox/HitboxComponent.gd" id="18_we0b7"]
-[ext_resource type="PackedScene" uid="uid://b3frujry1cp16" path="res://shared/Inventory/Player/player_inventory_ui.tscn" id="20_mtric"]
+[ext_resource type="Script" uid="uid://bybbhwk6u8te3" path="res://shared/InventorySystem/inventory_component.gd" id="21_221hk"]
 [ext_resource type="Script" uid="uid://cq6ki3j1uyvvg" path="res://shared/CollectionSystem/Components/CollectionAreaComponent.gd" id="21_eyb6c"]
 
 [sub_resource type="Animation" id="Animation_3wlsy"]
@@ -145,8 +144,7 @@ size = Vector2(58, 106)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mtric"]
 size = Vector2(54, 104)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_221hk"]
-size = Vector2(66, 112)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eyb6c"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1957332782 node_paths=PackedStringArray("animation_player", "attack_animated_sprite", "player_animated_spre", "pivot")]
 collision_layer = 19
@@ -157,7 +155,6 @@ animation_player = NodePath("Pivot/AnimationPlayer")
 attack_animated_sprite = NodePath("Pivot/AttackAnimatedSprite2D")
 player_animated_spre = NodePath("Pivot/PlayerAnimatedSprite2D")
 pivot = NodePath("Pivot")
-inventory = ExtResource("2_we0b7")
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1318870930]
 
@@ -274,17 +271,17 @@ metadata/_custom_type_script = "uid://svecp40dlmh5"
 position = Vector2(0, -52)
 shape = SubResource("RectangleShape2D_mtric")
 
-[node name="Inventory_UI" parent="." unique_id=356642352 instance=ExtResource("20_mtric")]
-
-[node name="CollectionAreaComponent" type="Area2D" parent="." unique_id=309658275]
-collision_layer = 32
-collision_mask = 0
+[node name="CollectionAreaComponent" type="Area2D" parent="." unique_id=484092632 node_paths=PackedStringArray("inventory")]
 script = ExtResource("21_eyb6c")
+inventory = NodePath("../InventoryComponent")
 metadata/_custom_type_script = "uid://cq6ki3j1uyvvg"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionAreaComponent" unique_id=357434432]
-position = Vector2(0, -55)
-shape = SubResource("RectangleShape2D_221hk")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionAreaComponent" unique_id=142390264]
+shape = SubResource("RectangleShape2D_eyb6c")
+
+[node name="InventoryComponent" type="Node" parent="." unique_id=877495601]
+script = ExtResource("21_221hk")
+metadata/_custom_type_script = "uid://bybbhwk6u8te3"
 
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/PreAttackState" method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="Pivot/AnimationPlayer" to="AttackStateMachine/AttackState" method="_on_animation_player_animation_finished"]

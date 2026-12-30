@@ -2,20 +2,21 @@ extends Resource
 
 class_name PickupData
 enum Effects{
-	none,
-	speed,
-	strength,
-	doublejump
+	NONE,
+	SPEED,
+	STRENGTH,
+	DOUBLEJUMP
 }
-enum CategorySpecifications{
-	Currency,
-	Effect,
-	Item
+enum CATEGORYSPECIFICATIONS{
+	CURRENCY,
+	EFFECT,
+	ITEM
 }
 
 @export var title: String = ""
-@export var category: Array[CategorySpecifications] =[]
+@export var ID: ItemIDs.ItemID 
+@export var category: Array[CATEGORYSPECIFICATIONS] =[]
 @export var count: int = 0
 @export var value: float = 0.0
 @export var effect_length: float = 0.0
-@export var effect: Effects = Effects.none
+@export var effect: Effects = Effects.NONE
