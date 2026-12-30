@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PickupData" format=3 uid="uid://bq6fk0yg3n6x0"]
+
+[ext_resource type="Script" uid="uid://xf0qwuctfomn" path="res://systems/CollectionSystem/PickupData.gd" id="1_xjb8u"]
+
+[resource]
+script = ExtResource("1_xjb8u")
+title = "Coin"
+category = Array[int]([0])
+count = 10
+value = 1312.0
+metadata/_custom_type_script = "uid://xf0qwuctfomn"

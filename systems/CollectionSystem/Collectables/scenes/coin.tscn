@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://daiu0kb2rterq"]
+
+[ext_resource type="Script" uid="uid://i04n32pbnb6s" path="res://systems/CollectionSystem/Components/pickup_area_component.gd" id="1_u3mlu"]
+[ext_resource type="Resource" uid="uid://d1ybf1h6ifouc" path="res://systems/CollectionSystem/Collectables/ressources/test.tres" id="2_o0hcj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u3mlu"]
+size = Vector2(34, 36)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o0hcj"]
+font_color = Color(0, 0, 0, 1)
+
+[node name="Coin" type="Node2D" unique_id=998820671]
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=1444126296]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("1_u3mlu")
+pickup_data = ExtResource("2_o0hcj")
+metadata/_custom_type_script = "uid://i04n32pbnb6s"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1127757205]
+shape = SubResource("RectangleShape2D_u3mlu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1058712023]
+offset_left = -12.000007
+offset_top = -12.000003
+offset_right = 10.269967
+offset_bottom = 112.37445
+scale = Vector2(1.0776845, 0.19296573)
+color = Color(0.8051563, 0.80511165, 3.85046e-07, 1)
+
+[node name="Label" type="Label" parent="." unique_id=2084276910]
+offset_left = -18.0
+offset_top = -13.0
+offset_right = 22.0
+offset_bottom = 10.0
+text = "Coin"
+label_settings = SubResource("LabelSettings_o0hcj")

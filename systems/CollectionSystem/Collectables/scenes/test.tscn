@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p0g2y"]
 size = Vector2(58, 32)
 
+[sub_resource type="LabelSettings" id="LabelSettings_8cxbd"]
+font_color = Color(0, 0, 0, 1)
+
 [node name="Test" type="Node2D" unique_id=972253022]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1613502620]
@@ -25,3 +28,11 @@ metadata/_custom_type_script = "uid://i04n32pbnb6s"
 position = Vector2(-1, 5)
 shape = SubResource("RectangleShape2D_p0g2y")
 debug_color = Color(0.6034465, 0.5423889, 0, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=61468150]
+offset_left = -38.0
+offset_top = -7.0
+offset_right = 36.0
+offset_bottom = 16.0
+text = "ITEMTEST"
+label_settings = SubResource("LabelSettings_8cxbd")
