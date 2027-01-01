@@ -1,6 +1,6 @@
 Hey, Im currently working on a 2d sidescroller Game.
 - ### Setup
-	To check out the game you can either download the .exe on the github release or on itch: https://lodowo.itch.io/fear-game.
+	To check out the game you can play the game on itch: https://lodowo.itch.io/fear-game.
   Controls are in Game
 - ###  My Idea
 	(you cant really tell in the game cuz its not finished)
